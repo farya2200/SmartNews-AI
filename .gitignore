@@ -12,3 +12,5 @@ __pycache__/
 
 # Editor settings
 .vscode/
+# Dataset files
+*.parquet
