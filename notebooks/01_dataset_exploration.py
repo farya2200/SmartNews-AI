@@ -1,4 +1,5 @@
-
+from joblib import dump
+import os
 import pandas as pd
 import re
 import nltk
@@ -14,7 +15,7 @@ nltk.download('stopwords')
 # 1. LOAD DATASET
 # ==========================================
 
-df = pd.read_parquet("ag_news_train.parquet")
+df = pd.read_parquet("data/raw/ag_news_train.parquet")
 
 print("Dataset Shape:", df.shape)
 
@@ -105,3 +106,12 @@ print("\nTF-IDF Training Shape:", X_train_tfidf.shape)
 print("TF-IDF Testing Shape:", X_test_tfidf.shape)
 
 print("\nData Preparation Completed!")
+# Save prepared data
+os.makedirs("data/processed", exist_ok=True)
+
+dump(
+    (X_train_tfidf, X_test_tfidf, y_train, y_test, tfidf),
+    "data/processed/news_data.pkl"
+)
+
+print("Prepared data saved successfully!")
