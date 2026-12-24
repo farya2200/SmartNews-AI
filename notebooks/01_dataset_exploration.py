@@ -1,3 +1,6 @@
+import sys
+sys.path.append("src")
+from text_preprocessing import clean_text
 from joblib import dump
 import os
 import pandas as pd
@@ -33,26 +36,7 @@ print(df.isnull().sum())
 # 3. TEXT PREPROCESSING
 # ==========================================
 
-df['clean_text'] = df['text'].str.lower()
-
-# Replace punctuation with spaces
-df['clean_text'] = df['clean_text'].apply(
-    lambda text: re.sub(r'[^a-zA-Z0-9\s]', ' ', text)
-)
-
-# Remove extra spaces
-df['clean_text'] = df['clean_text'].str.split().str.join(' ')
-
-# Remove stop words
-stop_words = set(stopwords.words('english'))
-
-df['clean_text'] = df['clean_text'].apply(
-    lambda text: ' '.join(
-        word for word in text.split()
-        if word not in stop_words
-    )
-)
-
+df['clean_text'] = df['text'].apply(clean_text)
 # Tokenization
 df['tokens'] = df['clean_text'].str.split()
 
