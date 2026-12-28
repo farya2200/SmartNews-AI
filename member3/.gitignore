@@ -1,0 +1,4 @@
+.venv/
+/SmartNews-AI/
+.env
+__pycache__/
