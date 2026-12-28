@@ -1,4 +1,7 @@
 
+import matplotlib.pyplot as plt
+import seaborn as sns
+
 from joblib import load, dump
 
 from sklearn.naive_bayes import MultinomialNB
@@ -46,11 +49,14 @@ for name, model in models.items():
 
     print("\nClassification Report:")
     print(classification_report(y_test, y_pred))
-print("\nConfusion Matrix:")
-print(confusion_matrix(y_test, y_pred))
-filename = name.lower().replace(" ", "_") + "_model.pkl"
 
-dump(model, "data/processed/" + filename)
+    print("\nConfusion Matrix:")
+    cm = confusion_matrix(y_test, y_pred)
+    print(cm)
+
+    filename = name.lower().replace(" ", "_") + "_model.pkl"
+
+    dump(model, "data/processed/" + filename)
 
 
 # STEP 4: COMPARE MODELS
@@ -73,3 +79,35 @@ print("\nBest Model:", best_model_name)
 print("Best Accuracy:", results[best_model_name] * 100, "%")
 
 print("Best model saved successfully!")
+
+
+# STEP 6: CREATE CONFUSION MATRIX HEATMAP
+
+y_pred_best = best_model.predict(X_test)
+
+cm = confusion_matrix(y_test, y_pred_best)
+
+categories = ["World", "Sports", "Business", "Sci/Tech"]
+
+plt.figure(figsize=(8, 6))
+
+sns.heatmap(
+    cm,
+    annot=True,
+    fmt="d",
+    cmap="Blues",
+    xticklabels=categories,
+    yticklabels=categories
+)
+
+plt.title("Confusion Matrix - " + best_model_name)
+plt.xlabel("Predicted Category")
+plt.ylabel("Actual Category")
+
+plt.tight_layout()
+
+plt.savefig("data/processed/confusion_matrix.png")
+
+plt.show()
+
+print("\nConfusion matrix heatmap saved successfully!")
