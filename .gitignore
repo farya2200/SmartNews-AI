@@ -16,3 +16,8 @@ __pycache__/
 *.parquet
 # Generated ML artifacts
 data/processed/
+# Local SQLite database files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
